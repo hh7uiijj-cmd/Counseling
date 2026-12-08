@@ -202,6 +202,7 @@ export function buildBookingFlexMessage(params: {
   studentId?: string | null;
   affiliationLabel: string;
   affiliation: string;
+  clientEmail?: string | null;
   clientPhone: string;
   lineId: string;
   consultationFormat: string;
@@ -294,6 +295,7 @@ export function buildBookingFlexMessage(params: {
           ...(params.studentId ? [lineField("เลขระเบียน", params.studentId)] : []),
           lineField(params.affiliationLabel, params.affiliation),
           lineField("รูปแบบ", params.consultationFormat),
+          ...(params.clientEmail ? [lineField("อีเมล", params.clientEmail)] : []),
           lineField("เบอร์ติดต่อ", params.clientPhone),
           lineField("LINE ID", params.lineId),
           ...(params.topic ? [lineField("หัวข้อ", params.topic)] : []),

@@ -99,6 +99,7 @@ export async function POST(request: NextRequest) {
           studentId: "000000000000",
           affiliationLabel: "นักศึกษา · คณะ/สาขา",
           affiliation: "คณะมนุษยศาสตร์และสังคมศาสตร์ / จิตวิทยาอุตสาหกรรมและองค์การ",
+          clientEmail: "test@example.com",
           clientPhone: "0800000000",
           lineId: "test-line-id",
           consultationFormat: "On Site: ห้อง SDU Counseling Center",
