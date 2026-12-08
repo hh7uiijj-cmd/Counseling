@@ -12,6 +12,7 @@ type BookingForCard = {
   faculty: string | null;
   major: string | null;
   department: string | null;
+  clientEmail: string | null;
   clientPhone: string;
   lineId: string;
   consultationFormat: string;
@@ -59,6 +60,7 @@ export function bookingCardParams(
     studentId: booking.studentId,
     affiliationLabel: affiliationLabel(booking),
     affiliation: affiliationValue(booking),
+    clientEmail: booking.clientEmail,
     clientPhone: booking.clientPhone,
     lineId: booking.lineId,
     consultationFormat: FORMAT_LABELS[booking.consultationFormat] || booking.consultationFormat,
