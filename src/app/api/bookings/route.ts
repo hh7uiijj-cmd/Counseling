@@ -35,6 +35,7 @@ const createSchema = z
       }
       return;
     }
+    if (!data.studentId?.trim()) ctx.addIssue({ code: "custom", message: "กรุณากรอกเลขระเบียน", path: ["studentId"] });
     if (!data.yearLevel) ctx.addIssue({ code: "custom", message: "กรุณาเลือกชั้นปี", path: ["yearLevel"] });
     if (!data.faculty) ctx.addIssue({ code: "custom", message: "กรุณาเลือกคณะ", path: ["faculty"] });
     if (!data.major?.trim()) ctx.addIssue({ code: "custom", message: "กรุณาระบุหลักสูตร/สาขาวิชา", path: ["major"] });
@@ -97,7 +98,7 @@ export async function POST(request: NextRequest) {
 
     const data = {
       clientName,
-      studentId: isStaff ? null : studentId || null,
+      studentId: isStaff ? null : studentId?.trim() || null,
       gender,
       clientType,
       yearLevel: isStaff ? null : yearLevel,
@@ -152,7 +153,8 @@ export async function POST(request: NextRequest) {
       lines: [
         `วันที่ ${thaiDateLabel(toDateKey(slot.date))} เวลา ${toTimeKey(slot.startsAt)}-${toTimeKey(slot.endsAt)} น.`,
         `ผู้ให้คำปรึกษา: ${slotCounselorLabel(slot)}`,
-        `ผู้ขอรับคำปรึกษา: ${booking.clientName}${booking.studentId ? ` (${booking.studentId})` : ""}`,
+        `ผู้ขอรับคำปรึกษา: ${booking.clientName}`,
+        ...(booking.studentId ? [`เลขระเบียน: ${booking.studentId}`] : []),
         `ประเภท: ${affiliationLabel(booking)}: ${affiliationValue(booking)}`,
         `รูปแบบ: ${FORMAT_LABELS[booking.consultationFormat] || booking.consultationFormat}`,
         `เบอร์โทร: ${booking.clientPhone} · LINE ID: ${booking.lineId} · อีเมล: ${booking.clientEmail}`,

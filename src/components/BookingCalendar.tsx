@@ -435,8 +435,9 @@ function BookingModal({
 
             {clientType === "STUDENT" && (
               <label className="text-sm font-medium">
-                เลขระเบียน
+                เลขระเบียน *
                 <input
+                  required
                   value={studentId}
                   onChange={(e) => setStudentId(e.target.value)}
                   className={inputClass}
