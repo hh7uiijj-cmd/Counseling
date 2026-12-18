@@ -18,6 +18,7 @@ type BookingForCard = {
   consultationFormat: string;
   topicCategory: string;
   topicOther: string | null;
+  note?: string | null;
 };
 
 type SlotForCard = {
@@ -65,6 +66,7 @@ export function bookingCardParams(
     lineId: booking.lineId,
     consultationFormat: FORMAT_LABELS[booking.consultationFormat] || booking.consultationFormat,
     topic,
+    note: booking.note?.trim() || null,
     dateKey: toDateKey(slot.date),
     startTime: toTimeKey(slot.startsAt),
     endTime: toTimeKey(slot.endsAt),
