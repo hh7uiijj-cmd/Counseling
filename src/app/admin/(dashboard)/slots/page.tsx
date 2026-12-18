@@ -172,6 +172,34 @@ export default function SlotsPage() {
     load();
   }
 
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editMain, setEditMain] = useState("");
+  const [editPartner, setEditPartner] = useState("");
+  const [editError, setEditError] = useState<string | null>(null);
+
+  function startEdit(s: Slot) {
+    setEditingId(s.id);
+    setEditMain(s.counselor?.id ?? "");
+    setEditPartner(s.partner?.id ?? "");
+    setEditError(null);
+  }
+
+  async function saveEdit(id: string) {
+    setEditError(null);
+    const res = await fetch(`/api/admin/slots/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ counselorId: editMain || null, partnerId: editPartner || null }),
+    });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      setEditError(data.message || "บันทึกไม่สำเร็จ");
+      return;
+    }
+    setEditingId(null);
+    load();
+  }
+
   const [bulkCounselor, setBulkCounselor] = useState("");
   const [bulkDate, setBulkDate] = useState("");
   const [bulkMessage, setBulkMessage] = useState<string | null>(null);
@@ -570,12 +598,47 @@ export default function SlotsPage() {
                       {formatDateTime(s.startsAt)}-{formatDateTime(s.endsAt)}
                     </td>
                     <td className="p-2">
-                      <span className="mr-3">
-                        ที่ 1: {s.counselor ? s.counselor.name : <span className="opacity-60">ว่าง</span>}
-                      </span>
-                      <span>
-                        ที่ 2: {s.partner ? s.partner.name : <span className="opacity-60">ว่าง</span>}
-                      </span>
+                      {editingId === s.id ? (
+                        <div className="flex flex-col gap-2">
+                          {[
+                            { label: "ที่ 1", value: editMain, set: setEditMain, current: s.counselor },
+                            { label: "ที่ 2", value: editPartner, set: setEditPartner, current: s.partner },
+                          ].map((f) => (
+                            <label key={f.label} className="flex items-center gap-2">
+                              {f.label}
+                              <select value={f.value} onChange={(e) => f.set(e.target.value)} className="field">
+                                <option value="">-- ว่าง --</option>
+                                {f.current && !counselors.some((c) => c.id === f.current!.id) && (
+                                  <option value={f.current.id}>{f.current.name}</option>
+                                )}
+                                {counselors.map((c) => (
+                                  <option key={c.id} value={c.id}>
+                                    {c.name}
+                                  </option>
+                                ))}
+                              </select>
+                            </label>
+                          ))}
+                          {editError && <p className="text-xs text-red-600">{editError}</p>}
+                          <div className="flex gap-3">
+                            <button onClick={() => saveEdit(s.id)} className="btn-link text-brand-blue-dark">
+                              บันทึก
+                            </button>
+                            <button onClick={() => setEditingId(null)} className="btn-link">
+                              ยกเลิก
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <>
+                          <span className="mr-3">
+                            ที่ 1: {s.counselor ? s.counselor.name : <span className="opacity-60">ว่าง</span>}
+                          </span>
+                          <span>
+                            ที่ 2: {s.partner ? s.partner.name : <span className="opacity-60">ว่าง</span>}
+                          </span>
+                        </>
+                      )}
                     </td>
                     <td className="p-2">
                       {s.booking && s.booking.status !== "CANCELLED" ? (
@@ -589,6 +652,9 @@ export default function SlotsPage() {
                       )}
                     </td>
                     <td className="p-2 text-right">
+                      <button onClick={() => startEdit(s)} className="btn-link mr-3">
+                        แก้ไข
+                      </button>
                       <button
                         onClick={() => handleDeleteSlot(s.id)}
                         className="btn-link text-red-600 dark:text-red-400"
