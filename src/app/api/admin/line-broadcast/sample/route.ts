@@ -104,6 +104,7 @@ export async function POST(request: NextRequest) {
           lineId: "test-line-id",
           consultationFormat: "On Site: ห้อง SDU Counseling Center",
           topic: "ข้อความทดสอบ (ไม่ใช่การจองจริง)",
+          note: "ตัวอย่างรายละเอียดเพิ่มเติมที่ผู้ขอรับคำปรึกษาพิมพ์มา",
           dateKey,
           startTime: "09:00",
           endTime: "10:00",

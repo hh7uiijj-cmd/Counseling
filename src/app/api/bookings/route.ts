@@ -163,6 +163,7 @@ export async function POST(request: NextRequest) {
             ? booking.topicOther || TOPIC_LABELS.OTHER
             : TOPIC_LABELS[booking.topicCategory]
         }`,
+        ...(booking.note?.trim() ? [`รายละเอียดเพิ่มเติม: ${booking.note.trim()}`] : []),
       ],
       link: "/admin/bookings",
     });

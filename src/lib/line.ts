@@ -207,6 +207,7 @@ export function buildBookingFlexMessage(params: {
   lineId: string;
   consultationFormat: string;
   topic?: string | null;
+  note?: string | null;
   dateKey: string;
   startTime: string;
   endTime: string;
@@ -299,6 +300,9 @@ export function buildBookingFlexMessage(params: {
           lineField("เบอร์ติดต่อ", params.clientPhone),
           lineField("LINE ID", params.lineId),
           ...(params.topic ? [lineField("หัวข้อ", params.topic)] : []),
+          ...(params.note
+            ? [lineField("รายละเอียดเพิ่มเติม", params.note.length > 300 ? `${params.note.slice(0, 300)}…` : params.note)]
+            : []),
           lineField("สถานะ", "รอการยืนยัน"),
         ],
       },
